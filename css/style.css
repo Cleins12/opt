@@ -1,0 +1,734 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 1000px) {
+  .slider-container-left {
+    width: 100%;
+    min-width: 0;
+  }
+  .container {
+    padding: 0 10px;
+    max-width: 100%;
+  }
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .news-card img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topnav {
+    flex-direction: column;
+    padding: 12px 4px;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .section-title,
+  .dpo-section h1,
+  .rector-election-section h1 {
+    font-size: 1.3rem;
+    margin-left: 0;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  .news-card {
+    max-width: 100%;
+    padding: 8px;
+  }
+  footer {
+    flex-direction: column;
+    padding: 10px 5px;
+    margin-top: 40px;
+  }
+}
+
+/* Для совсем маленьких экранов */
+@media (max-width: 480px) {
+  .news-card img {
+    height: 80px;
+  }
+  .container {
+    padding: 0 2px;
+  }
+  .footercenteredtext {
+    font-size: 15px;
+  }
+}
+
+.MainLogo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #cccccc;
+    height: 150px;
+
+}
+
+.MainLogo .MainLogo_img {
+    height: 120px;
+    width: 250px;
+
+}
+
+/* Add a black background color to the top navigation */
+.topnav {
+    background-color: #044B89;
+    overflow: hidden;
+}
+
+.topnav .social-icons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+
+}
+
+/* Style the links inside the navigation bar */
+.topnav a {
+    float: left;
+    color: #f2f2f2;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+/* Change the color of links on hover */
+.topnav a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+/* Add a color to the active/current link */
+.topnav a.active {
+    background-color: rgb(7, 118, 255);
+    color: white;
+}
+
+/* Стили для слайдера — слева под навигацией */
+.slider-container-left {
+    position: relative;
+    width: 1400px;
+    /* Ширина слайдера */
+    margin-top: 0;
+    /* Отступ от навигации */
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 0;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+/* Общий контейнер для слайдера и кнопок */
+.slider-wrapper {
+  display: flex;
+  gap: 0; /* Отступ между слайдером и кнопками */
+  margin-top: 0; /* Уже задано у .slider-container-left, но можно оставить */
+}
+
+
+
+/* Кнопки справа */
+.slider-buttons-right {
+  display: flex;
+  flex-direction: column;
+  width: 520px; /* Ширина кнопок */
+}
+
+.slider-btn {
+  background-color: #0056b3; /* Синий фон */
+  color: white;
+  text-decoration: none;
+  padding: 12px 16px;
+  font-size: 21px;
+  text-align: left;
+  white-space: normal;
+  word-wrap: break-word;
+  height: 100px;
+  border-bottom: 1px solid #000;
+}
+
+.slider-btn:hover {
+  background-color: #004080; /* Темнее при наведении */
+}
+
+.slider-btn:last-child {
+  border-bottom: none;
+}
+
+/* Общий контейнер */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+containers {
+  width: 900px;
+  margin: 0 auto;
+  width: 0%;
+}
+
+/* Секция ДПО */
+.dpo-section {
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+.dpo-section h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #003366;
+}
+
+.dpo-section .intro {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+/* Карточки ИДО и ВШМиТ */
+.dpo-blocks {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dpo-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex: 1;
+  min-width: 300px;
+  max-width: 550px;
+}
+
+.dpo-card h2 {
+  color: #0055a4;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.dpo-card p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.dpo-card ul {
+  padding-left: 20px;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.dpo-card ul li {
+  margin-bottom: 8px;
+}
+
+/* Общие стили уже должны быть — добавляем только специфичные */
+.rector-election-section {
+  padding: 60px 0;
+  background-color: #ffffff;
+  color: #333;
+}
+
+.rector-election-section h1 {
+  font-size: 2.4rem;
+  text-align: left;
+  margin-left: 180px;
+  margin-bottom: 30px;
+  color: black;
+  margin-bottom: 100px;
+}
+
+.election-info {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.election-info p {
+  margin-bottom: 20px;
+}
+
+.election-info h2 {
+  font-size: 1.6rem;
+  color: #0055a4;
+  margin: 30px 0 15px;
+}
+
+.documents-list {
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+
+.documents-list li {
+  margin-bottom: 10px;
+}
+
+.documents-list a {
+  color: #0055a4;
+  text-decoration: none;
+}
+
+.documents-list a:hover {
+  text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .rector-election-section h1 {
+    font-size: 2rem;
+  }
+
+  .election-info h2 {
+    font-size: 1.4rem;
+  }
+}
+
+.candidates-list {
+  max-width: 800px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Общий стиль пунктов */
+.candidate-item,
+.program-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s;
+}
+
+.candidate-item:hover,
+.program-item:hover {
+  background-color: #f9f9f9;
+}
+
+.candidate-item.active span {
+  font-weight: 500;
+}
+
+/* Иконка скачивания */
+.download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  color: #666;
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.download-icon:hover {
+  background-color: #ddd;
+  color: #333;
+}
+
+.download-icon.red:hover {
+  background-color: #fae6e6;
+}
+
+/* Аккордеон */
+.accordion-section {
+  margin-top: 30px;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #fafafa;
+  border-top: 1px solid;
+  cursor: pointer;
+}
+
+.accordion-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: black;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.3s;
+}
+
+.toggle-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  padding: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+/* При раскрытии аккордеона */
+.accordion-content.show {
+  display: block;
+}
+
+
+
+/* Общий стиль аккордеона */
+.accordion-section {
+  max-width: 800px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
+}
+
+.accordion-section h3 {
+  font-size: 1.3rem;
+  color: black;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Стиль пунктов документов */
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s;
+}
+
+.document-item:hover {
+  background-color: #f9f9f9;
+}
+
+.document-item span {
+  flex: 1;
+  margin-right: 20px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Иконка скачивания */
+.download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  color: #666;
+  transition: all 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.download-icon:hover {
+  background-color: #ddd;
+  color: #333;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .document-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .document-item span {
+    margin-right: 0;
+  }
+
+  .download-icon {
+    align-self: flex-end;
+  }
+}
+
+.footer_color {
+  height: 200px;
+  width: 100%;
+  background-color: #646664;
+  position: relative; /* Для позиционирования логотипа */
+  display: flex;
+  justify-content: center; /* Центрирование всего контента по горизонтали */
+  align-items: center;     /* Центрирование всего контента по вертикали */
+  padding: 0 20px;
+  margin-top: 100px;
+}
+
+.footer_img {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 120px;
+  height: auto;
+  z-index: 1;
+  margin-left: 200px;
+}
+
+.footer_centered_text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: black;
+  font-size: 17px;
+  text-align: center; /* Центрирование текста внутри блока */
+}
+
+.footer_centered_text .subheader_phone {
+  text-decoration: none;
+  color: black;
+}
+
+.footer_centered_text a {
+  color: blue;
+  text-decoration: none;
+}
+
+.footer_centered_text a:hover {
+  color: #0055a4;
+}
+
+.container.light {
+  display: flex;
+  justify-content: space-between; /* текст слева, картинка справа */
+  align-items: flex-start;        /* оба блока прижаты к верху */
+  max-width: 1200px;
+  margin: 0 auto;                /* центрируем контейнер */
+  position: relative;
+  padding-bottom: 50px;
+}
+
+.light_img img {
+  display: block;
+  max-width: 100%;  /* по необходимости */
+  height: auto;     /* по необходимости */
+}
+
+.light_text h2 {
+    font-size: 50px;
+    line-height: 50px;
+    margin-top: 50px;
+}
+
+.tab-pane { 
+    display: none; 
+    font-size: 20px;
+}
+.tab-pane.active { display: block; }
+
+.tab-btn {
+  display: flex;
+  font-size: 1.4rem;    /* размер текста */
+  padding: 16px 36px;   /* внутренние отступы */
+  min-width: 289px;     /* минимальная ширина */
+  height: 60px;         /* высота кнопки */ /* округлые края, если нужно */
+  margin: 0;    /* отступы между кнопками */
+  cursor: pointer;  
+  background: #044B89;      /* глубокий синий */
+  color: #fff;
+  border: none;
+  /* дополнительные стили по вкусу */
+}
+
+.tab-btn.active {
+  background: #47b5ff;      /* голубой оттенок */
+  color: white;           /* можно темный текст для контраста */
+}
+
+.tabs {
+  display: flex;
+  gap: 0;            /* убирает промежуток между flex-элементами */
+}
+
+.text_btn_proj {
+  width: 610px;
+  max-width: 100%;
+  list-style: disc inside; /* стандартные точки, можно заменить на кастомные */
+  padding: 0 0 0 14px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #313131;
+}
+
+
+.text_btn_proj li::marker {
+  color: #E53935; /* ярко-красный */
+  font-size: 1.25em; /* можно увеличить точку */
+}
+
+.link_dobro {
+    text-decoration: none;
+}
+
+.text_btn_pro {
+    width: 610px;
+}
+
+/* Стили для правого меню */
+.right-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 320px; /* ширина как у левого меню */
+  margin-left: auto; /* 👈 ПРИЖИМАЕТ К ПРАВОМУ КРАЮ */
+  padding-right: 20px; /* отступ от края окна */
+  box-sizing: border-box;
+}
+
+.menu-btn {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #f5f5f5;
+  color: #333;
+  white-space: normal;
+  line-height: 1.3;
+  transition: background-color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Цвета для первых двух кнопок */
+.menu-btn-blue {
+  background-color: #5bb3ff;
+  color: white;
+}
+.menu-btn-blue:hover {
+  background-color: #3aa0ff;
+}
+
+.menu-btn-dark {
+  background-color: #0d3b66;
+  color: white;
+}
+.menu-btn-dark:hover {
+  background-color: #0a2c4d;
+}
+
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  margin-top: 50px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.news-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+}
+
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 16px;
+}
+
+.news-date {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.news-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.announcement {
+  background: #f5f5f5;
+  padding: 16px;
+}
+
+.news-more {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.news-more button {
+  padding: 10px 24px;
+  border: none;
+  background: black;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.psoc p {
+  line-height: 200px;
+}
+
